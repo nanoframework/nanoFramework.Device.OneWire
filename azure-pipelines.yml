@@ -28,36 +28,17 @@ resources:
       type: github
       name: nanoframework/nf-tools
       endpoint: nanoframework
+      ref: refs/heads/main
 
-pool:
-  vmImage: 'windows-latest'
-
-variables:
-  - group: sign-client-credentials
-  - name: DOTNET_NOLOGO
-    value: true  
-  - name: buildPlatform
-    value: 'Any CPU'  
-  - name: buildConfiguration
-    value: 'Release'
-  - name: solution
-    value: 'nanoFramework.Device.OneWire.sln'
-  - name: nugetPackageName
-    value: 'nanoFramework.Device.OneWire'
-
-steps:
-
-# step from template @ nf-tools repo
-# all build, update and publish steps
-- template: azure-pipelines-templates/class-lib-build.yml@templates
+# stages (build, pack, sign, publish and failure report) come from the template
+extends:
+  template: azure-pipelines-templates/v2/class-lib-pipeline.yml@templates
   parameters:
+    solution: 'nanoFramework.Device.OneWire.slnx'
+
+    packages:
+      - project: 'nanoFramework.Device.OneWire\nanoFramework.Device.OneWire.csproj'
+        packageId: 'nanoFramework.Device.OneWire'
+
+    nugetPackageName: 'nanoFramework.Device.OneWire'
     sonarCloudProject: 'nanoframework_nanoFramework.Device.OneWire'
-    usePreviewBuild: true
-
-# step from template @ nf-tools repo
-# report error
-- template: azure-pipelines-templates/discord-webhook-task.yml@templates  
-  parameters:
-    status: 'failure'
-    webhookUrl: '$(DiscordWebhook)'
-    message: ''

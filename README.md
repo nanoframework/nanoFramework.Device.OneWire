@@ -1,67 +1,93 @@
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=nanoframework_nanoFramework.Device.OneWire&metric=alert_status)](https://sonarcloud.io/dashboard?id=nanoframework_nanoFramework.Device.OneWire) [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=nanoframework_nanoFramework.Device.OneWire&metric=reliability_rating)](https://sonarcloud.io/dashboard?id=nanoframework_nanoFramework.Device.OneWire) [![NuGet](https://img.shields.io/nuget/dt/nanoFramework.Device.OneWire.svg?label=NuGet&style=flat&logo=nuget)](https://www.nuget.org/packages/nanoFramework.Device.OneWire/) [![#yourfirstpr](https://img.shields.io/badge/first--timers--only-friendly-blue.svg)](https://github.com/nanoframework/Home/blob/main/CONTRIBUTING.md) [![Discord](https://img.shields.io/discord/478725473862549535.svg?logo=discord&logoColor=white&label=Discord&color=7289DA)](https://discord.gg/gCyBu8T)
+[![.NET nanoFramework, supported by the .NET Foundation](https://raw.githubusercontent.com/nanoframework/.github/main/nf-readme-header.png)](https://nanoframework.net/?ref=readme)
 
-![nanoFramework logo](https://raw.githubusercontent.com/nanoframework/Home/main/resources/logo/nanoFramework-repo-logo.png)
+# nanoFramework.Device.OneWire
 
------
+Talk to 1-Wire® devices from a .NET nanoFramework device using one of its UARTs.
 
-# Welcome to the .NET **nanoFramework** 1-Wire&reg; Class Library repository
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=nanoframework_nanoFramework.Device.OneWire&metric=alert_status)](https://sonarcloud.io/dashboard?id=nanoframework_nanoFramework.Device.OneWire) [![Reliability](https://sonarcloud.io/api/project_badges/measure?project=nanoframework_nanoFramework.Device.OneWire&metric=reliability_rating)](https://sonarcloud.io/dashboard?id=nanoframework_nanoFramework.Device.OneWire) [![NuGet downloads](https://img.shields.io/nuget/dt/nanoFramework.Device.OneWire?label=downloads)](https://www.nuget.org/packages/nanoFramework.Device.OneWire/) [![Discord](https://img.shields.io/discord/478725473862549535?logo=discord&logoColor=white&label=discord&color=7289DA)](https://discord.gg/gCyBu8T)
 
-## Build status
+**[Documentation](https://docs.nanoframework.net/)** · [Report an issue](https://github.com/nanoframework/Home/issues/new/choose)
 
-| Component | Build Status | NuGet Package |
-|:-|---|---|
-| nanoFramework.Device.OneWire | [![Build Status](https://dev.azure.com/nanoframework/nanoFramework.Device.OneWire/_apis/build/status/nanoFramework.Devices.OneWire?repoName=nanoframework%2FnanoFramework.Device.OneWire&branchName=main)](https://dev.azure.com/nanoframework/nanoFramework.Device.OneWire/_build/latest?definitionId=15&repoName=nanoframework%2FnanoFramework.Device.OneWire&branchName=main) | [![NuGet](https://img.shields.io/nuget/v/nanoFramework.Device.OneWire.svg?label=NuGet&style=flat&logo=nuget)](https://www.nuget.org/packages/nanoFramework.Device.OneWire/) |
+## Packages
 
-## 1-Wire&reg; bus
+| Package | What it's for | Stable (main) | Preview (develop) |
+|:--|:--|:--|:--|
+| [nanoFramework.Device.OneWire](https://www.nuget.org/packages/nanoFramework.Device.OneWire/) | 1-Wire bus host | [![NuGet](https://img.shields.io/nuget/v/nanoFramework.Device.OneWire?label=)](https://www.nuget.org/packages/nanoFramework.Device.OneWire/) [![Build](https://dev.azure.com/nanoframework/nanoFramework.Device.OneWire/_apis/build/status/nanoFramework.Device.OneWire?repoName=nanoframework%2FnanoFramework.Device.OneWire&branchName=main)](https://dev.azure.com/nanoframework/nanoFramework.Device.OneWire/_build/latest?definitionId=15&repoName=nanoframework%2FnanoFramework.Device.OneWire&branchName=main) | [![NuGet](https://img.shields.io/nuget/vpre/nanoFramework.Device.OneWire?label=&color=orange)](https://www.nuget.org/packages/nanoFramework.Device.OneWire/absoluteLatest) [![Build](https://dev.azure.com/nanoframework/nanoFramework.Device.OneWire/_apis/build/status/nanoFramework.Device.OneWire?repoName=nanoframework%2FnanoFramework.Device.OneWire&branchName=develop)](https://dev.azure.com/nanoframework/nanoFramework.Device.OneWire/_build/latest?definitionId=15&repoName=nanoframework%2FnanoFramework.Device.OneWire&branchName=develop) |
 
-1-Wire&reg; it's a communication protocol, property of Maxim Semiconductor. You can read the technical details about it on [this guide](https://www.maximintegrated.com/en/design/technical-documents/tutorials/1/1796.html).
+> **Firmware:** this library needs a firmware image built with 1-Wire support.
 
-## .NET nanoFramework implementation
+## Quick start
 
-Our low level implementation of the 1-Wire communication uses an UART to achieve precise timing with the less possible burden on the MCU.
-For that reason it requires an UART and shunting together it's RX and TX pins. Depending on the bus length and impedance it may be required connecting an external pull-up resistor to provide the necessary signalling for 1-Wire communication.
-
-**Important**: If you're using an ESP32 device it's mandatory to configure the UART2 pins before creating the `OneWireHost`. To do that, you have to add a reference to [`nanoFramework.Hardware.ESP32`](https://www.nuget.org/packages/nanoFramework.Hardware.Esp32). In the code snippet below we're assigning GPIOs 21 and 22 to UART2. Also note that `UART2` it's referred as `COM3` in C#.
+List the serial numbers of the devices on the bus:
 
 ```csharp
-////////////////////////////////////////////////////////////////////////
-// Configure pins 21 and 22 to be used in UART2 (that's refered as COM3)
+using System.Threading;
+using nanoFramework.Device.OneWire;
+
+public class Program
+{
+    public static void Main()
+    {
+        using OneWireHost oneWire = new OneWireHost();
+
+        // prints the serial number of each device found
+        oneWire.FindAllDevices();
+
+        Thread.Sleep(Timeout.Infinite);
+    }
+}
+```
+
+## Usage
+
+### Wiring and UART
+
+1-Wire® is a communication protocol, property of Maxim Semiconductor. You can read the technical details about it on [this guide](https://www.maximintegrated.com/en/design/technical-documents/tutorials/1/1796.html).
+
+The low level implementation of the 1-Wire communication uses a UART to achieve precise timing with the least possible burden on the MCU. For that reason it requires a UART with its RX and TX pins shunted together. Depending on the bus length and impedance it may be required to connect an external pull-up resistor to provide the necessary signalling for 1-Wire communication.
+
+### ESP32 pin configuration
+
+> **Important:** on an ESP32 device it's mandatory to configure the UART2 pins before creating the `OneWireHost`.
+
+To do that, add a reference to [`nanoFramework.Hardware.ESP32`](https://www.nuget.org/packages/nanoFramework.Hardware.Esp32). The code below assigns GPIOs 21 and 22 to UART2. Note that `UART2` is referred to as `COM3` in C#.
+
+```csharp
+// Configure pins 21 and 22 to be used in UART2 (that's referred to as COM3)
 Configuration.SetPinFunction(21, DeviceFunction.COM3_RX);
 Configuration.SetPinFunction(22, DeviceFunction.COM3_TX);
 ```
 
-Take note, on some ESP32 development kits, the pins you're planning on using for UART2 could be used for internal purposes.
-For example, development kits based on either ESP32-WROOM-32 or ESP32-WROVER-E can have the same pinouts and silkscreen. If the kit is based on ESP32-WROVER-E the GPIOs 17 and 16 are used to address its extended memory (PSRAM), and cannot be used for other purposes, event though they are present as external pins.
-You can use any other GPIO pins that's free for UART2 pins using Configuration.SetPinFunction.
+On some ESP32 development kits, the pins you're planning to use for UART2 could be used for internal purposes. For example, development kits based on either ESP32-WROOM-32 or ESP32-WROVER-E can have the same pinouts and silkscreen. If the kit is based on ESP32-WROVER-E, GPIOs 17 and 16 are used to address its extended memory (PSRAM) and cannot be used for other purposes, even though they are present as external pins. You can use any other free GPIO pins for UART2 with `Configuration.SetPinFunction`.
 
-For other devices, like STM32 ones, there is no need to configure the GPIO pins. You have to find in the respective device documentation what are the UART pins used for 1-Wire.
+For other devices, like STM32 ones, there is no need to configure the GPIO pins. Find in the respective device documentation which UART pins are used for 1-Wire.
 
-## Usage examples
+### Working with devices
 
-To connect to a 1-Wire bus and perform operations with the connected devices, one has to first instantiate the OneWireHost.
+Instantiate the `OneWireHost`. There can be only one instance at a time.
 
 ```csharp
-OneWireHost _OneWireHost = new OneWireHost();
+OneWireHost oneWire = new OneWireHost();
 ```
 
-To find the first device connected to the 1-Wire bus, and perform a reset on the bus before performing the search, the following call should be made:
+Find the first device on the bus, performing a reset before the search:
 
 ```csharp
-_OneWireHost.FindFirstDevice(true, false);
+oneWire.FindFirstDevice(true, false);
 ```
 
-To write a byte with the value 0x44 to the connected device:
+Write a byte with the value 0x44 to the connected device:
 
 ```csharp
-_OneWireHost.WriteByte(0x44);
+oneWire.WriteByte(0x44);
 ```
 
-To get a list with the serial number of all the 1-Wire devices connected to the bus:
+Get the serial numbers of all the 1-Wire devices on the bus:
 
 ```csharp
-var deviceList = _OneWireHost.FindAllDevices();
+var deviceList = oneWire.FindAllDevices();
 
-foreach(byte[] device in deviceList)
+foreach (byte[] device in deviceList)
 {
     string serial = "";
 
@@ -70,29 +96,33 @@ foreach(byte[] device in deviceList)
         serial += b.ToString("X2");
     }
 
-    Console.WriteLine($"{serial}");
+    Console.WriteLine(serial);
 }
 ```
 
-## Feedback and documentation
+See the [1-Wire API reference](https://docs.nanoframework.net/api/nanoFramework.Device.OneWire.html) for details.
 
-For documentation, providing feedback, issues and finding out how to contribute please refer to the [Home repo](https://github.com/nanoframework/Home).
+[//]: # (BEGIN nf-footer: managed centrally, do not edit in this repo)
+---
 
-Join our Discord community [here](https://discord.gg/gCyBu8T).
+## Feedback and support
 
-## Credits
+Ask questions and share what you're building on [Discord](https://discord.gg/gCyBu8T). Report bugs and request features in the [issue tracker](https://github.com/nanoframework/Home/issues/new/choose). For commercial support, talk to one of our [engineering partners](https://nanoframework.net/partner-program/?ref=readme).
 
-The list of contributors to this project can be found at [CONTRIBUTORS](https://github.com/nanoframework/Home/blob/main/CONTRIBUTORS.md).
+## Contributing
+
+Contributions are welcome, including first-timers. Start with the [contributing guide](https://docs.nanoframework.net/content/contributing/index.html). Everyone who has contributed is listed in [CONTRIBUTORS](https://github.com/nanoframework/Home/blob/main/CONTRIBUTORS.md).
+
+## Support the project
+
+.NET nanoFramework is maintained by a small team and its community. If it helps you or your company, please consider [sponsoring the project](https://nanoframework.net/support-nanoframework/?ref=readme).
 
 ## License
 
-The **nanoFramework** Class Libraries are licensed under the [MIT license](LICENSE.md).
+Licensed under the [MIT license](https://github.com/nanoframework/nanoFramework.Device.OneWire/blob/main/LICENSE.md).
 
-## Code of Conduct
+## .NET Foundation and Code of Conduct
 
-This project has adopted the code of conduct defined by the Contributor Covenant to clarify expected behaviour in our community.
-For more information see the [.NET Foundation Code of Conduct](https://dotnetfoundation.org/code-of-conduct).
+This project is supported by the [.NET Foundation](https://dotnetfoundation.org) and follows its [Code of Conduct](https://dotnetfoundation.org/code-of-conduct), based on the Contributor Covenant.
 
-## .NET Foundation
-
-This project is supported by the [.NET Foundation](https://dotnetfoundation.org).
+[//]: # (END nf-footer)

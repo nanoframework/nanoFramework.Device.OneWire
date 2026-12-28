@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="global.json" />
+    <File Path="NuGet.Config" />
+    <File Path="version.json" />
+  </Folder>
+  <Project Path="nanoFramework.Device.OneWire/nanoFramework.Device.OneWire.csproj">
+    <Deploy />
+  </Project>
+</Solution>

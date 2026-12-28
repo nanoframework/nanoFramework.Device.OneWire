@@ -1,0 +1,68 @@
+<Project Sdk="nanoFramework.NET.Sdk/1.0.0-preview.38">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>nanoFramework.Device.OneWire</RootNamespace>
+    <AssemblyName>nanoFramework.Device.OneWire</AssemblyName>
+
+    <AssemblyTitle>nanoFramework.Devices.OneWire</AssemblyTitle>
+    <Company>nanoFramework Contributors</Company>
+    <Product>nanoFramework.Devices.OneWire</Product>
+    <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+    <GenerateRepositoryUrlAttribute>false</GenerateRepositoryUrlAttribute>
+
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>key.snk</AssemblyOriginatorKeyFile>
+    <DelaySign>false</DelaySign>
+    <Deterministic>true</Deterministic>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(TF_BUILD)' == 'true'">True</ContinuousIntegrationBuild>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(TF_BUILD)' == 'True' or '$(ContinuousIntegrationBuild)' == 'True'">true</RestoreLockedMode>
+
+    <NanoIsCoreLibrary>true</NanoIsCoreLibrary>
+    <NanoGenerateStubsDirectory>bin\$(Configuration)\Stubs</NanoGenerateStubsDirectory>
+    <NanoGenerateSkeletonProjectName>nf_dev_onewire</NanoGenerateSkeletonProjectName>
+
+    <NBGV_EmitThisAssemblyClass>false</NBGV_EmitThisAssemblyClass>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>nanoFramework.Device.OneWire</PackageId>
+    <Title>nanoFramework.Device.OneWire</Title>
+    <Authors>nanoframework</Authors>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <DevelopmentDependency>false</DevelopmentDependency>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageReadmeFile>docs\README.md</PackageReadmeFile>
+    <PackageIcon>images\nf-logo.png</PackageIcon>
+    <PackageProjectUrl>https://nanoframework.net</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/nanoframework/nanoFramework.Device.OneWire</RepositoryUrl>
+    <Copyright>Copyright (c) .NET Foundation and Contributors</Copyright>
+    <PackageTags>nanoFramework C# csharp netmf netnf OneWire 1wire</PackageTags>
+    <PackageDescription>This package includes the nanoFramework.Device.OneWire assembly for .NET nanoFramework C# projects.</PackageDescription>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="nanoFramework.CoreLibrary" Version="2.0.0-preview.149" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>build; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Nerdbank.GitVersioning" Version="3.10.94">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>build; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(OutputPath)$(AssemblyName).pe" Pack="true" PackagePath="lib\netnano1.0\" />
+    <None Include="$(OutputPath)$(AssemblyName).pdbx" Pack="true" PackagePath="lib\netnano1.0\" />
+    <None Include="..\assets\readme.txt" Pack="true" PackagePath="" />
+    <None Include="..\README.md" Pack="true" PackagePath="docs\" />
+    <None Include="..\assets\nf-logo.png" Pack="true" PackagePath="images\" />
+    <None Include="..\LICENSE.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>
