@@ -21,7 +21,6 @@ trigger:
 pr:
   autoCancel: true
 
-# add nf-tools repo to resources (for Azure Pipelines templates)
 resources:
   repositories:
     - repository: templates
@@ -30,7 +29,6 @@ resources:
       endpoint: nanoframework
       ref: refs/heads/main
 
-# stages (build, pack, sign, publish and failure report) come from the template
 extends:
   template: azure-pipelines-templates/v2/class-lib-pipeline.yml@templates
   parameters:
