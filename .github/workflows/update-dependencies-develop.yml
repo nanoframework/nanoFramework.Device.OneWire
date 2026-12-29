@@ -15,9 +15,9 @@ on:
 jobs:
   update-dependencies:
     name: nanoFramework
-    uses: nanoframework/nf-tools/.github/workflows/update-dependencies.yml@main
+    uses: nanoframework/nf-tools/.github/workflows/update-dependencies-v2.yml@main
     secrets: inherit
     with:
-      solutionsToCheck: 'nanoFramework.Device.OneWire.sln'
+      solutionsToCheck: 'nanoFramework.Device.OneWire.slnx'
       previewPackages: true
       branchToPr: 'develop'
