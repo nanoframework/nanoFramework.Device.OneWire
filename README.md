@@ -44,7 +44,7 @@ public class Program
 
 ### Wiring and UART
 
-1-Wire® is a communication protocol, property of Maxim Semiconductor. You can read the technical details about it on [this guide](https://www.maximintegrated.com/en/design/technical-documents/tutorials/1/1796.html).
+1-Wire® is a communication protocol, property of Maxim Semiconductor. You can read the technical details about it on [this guide](https://www.analog.com/en/resources/technical-articles/guide-to-1wire-communication.html).
 
 The low level implementation of the 1-Wire communication uses a UART to achieve precise timing with the least possible burden on the MCU. For that reason it requires a UART with its RX and TX pins shunted together. Depending on the bus length and impedance it may be required to connect an external pull-up resistor to provide the necessary signalling for 1-Wire communication.
 
