@@ -18,6 +18,8 @@ Talk to 1-Wire® devices from a .NET nanoFramework device using one of its UARTs
 
 ## Quick start
 
+> **ESP32:** configure the UART2 pins before running this code. See ESP32 pin configuration, under Usage.
+
 List the serial numbers of the devices on the bus:
 
 ```csharp
