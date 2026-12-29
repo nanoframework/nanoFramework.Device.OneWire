@@ -4,9 +4,8 @@
     <RootNamespace>nanoFramework.Device.OneWire</RootNamespace>
     <AssemblyName>nanoFramework.Device.OneWire</AssemblyName>
 
-    <AssemblyTitle>nanoFramework.Devices.OneWire</AssemblyTitle>
     <Company>nanoFramework Contributors</Company>
-    <Product>nanoFramework.Devices.OneWire</Product>
+    <Product>nanoFramework.Device.OneWire</Product>
     <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
     <GenerateRepositoryUrlAttribute>false</GenerateRepositoryUrlAttribute>
 
