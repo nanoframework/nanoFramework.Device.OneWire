@@ -21,6 +21,7 @@ Talk to 1-Wire® devices from a .NET nanoFramework device using one of its UARTs
 List the serial numbers of the devices on the bus:
 
 ```csharp
+using System;
 using System.Threading;
 using nanoFramework.Device.OneWire;
 
@@ -30,8 +31,17 @@ public class Program
     {
         using OneWireHost oneWire = new OneWireHost();
 
-        // prints the serial number of each device found
-        oneWire.FindAllDevices();
+        foreach (byte[] device in oneWire.FindAllDevices())
+        {
+            string serial = "";
+
+            foreach (byte b in device)
+            {
+                serial += b.ToString("X2");
+            }
+
+            Console.WriteLine(serial);
+        }
 
         Thread.Sleep(Timeout.Infinite);
     }

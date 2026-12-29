@@ -184,19 +184,6 @@ namespace nanoFramework.Device.OneWire
                     result = FindNextDevice(true, false);
                 }
 
-
-                foreach(byte[] device in serialNumbers)
-                {
-                    string serial = "";
-
-                    foreach (byte b in device)
-                    {
-                        serial += b.ToString("X2");
-                    }
-
-                    Console.WriteLine($"{serial}");
-                }
-
                 return serialNumbers;
             }
         }
