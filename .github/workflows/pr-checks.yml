@@ -2,17 +2,22 @@
 # See LICENSE file in the project root for full license information.
 
 name: PR Checks
+run-name: PR checks
 
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check_package_lock:
     name: nanoFramework
-    uses: nanoframework/nf-tools/.github/workflows/check-package-lock.yml@main
-  check_nuget_latest:
-    name: nanoFramework
-    uses: nanoframework/nf-tools/.github/workflows/check-packages-updated.yml@main
-    secrets: inherit
+    uses: nanoframework/nf-tools/.github/workflows/check-package-lock-v2.yml@main
     with:
-      solution: 'nanoFramework.Device.OneWire.sln'
+      solution: 'nanoFramework.Device.OneWire.slnx'
+  check_packages_updated:
+    name: nanoFramework
+    uses: nanoframework/nf-tools/.github/workflows/check-packages-updated-v2.yml@main
+    with:
+      solution: 'nanoFramework.Device.OneWire.slnx'
